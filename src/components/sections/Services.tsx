@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 import { ChapterInterstitial } from "@/components/ui/ChapterInterstitial";
+import { pulseQuillScrape } from "@/components/layout/SoundEngine";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -49,7 +50,6 @@ const landmarks: MapLandmark[] = [
   },
 ];
 
-// Tuned winding S-curve path (viewBox 0 0 1000 2200) routed cleanly AROUND the 3 content zones
 const MAP_PATH_D =
   "M 470 0 C 440 160, 465 320, 525 460 C 605 640, 515 780, 485 1030 C 455 1280, 555 1440, 520 1720 C 495 1910, 450 2060, 410 2200";
 
@@ -81,6 +81,7 @@ export function Services() {
         onUpdate: (self) => {
           const p = self.progress;
           setProgress(p);
+          pulseQuillScrape(self.getVelocity());
 
           const currentLen = totalLength * p;
           path.style.strokeDashoffset = `${totalLength - currentLen}`;
@@ -110,20 +111,15 @@ export function Services() {
 
   return (
     <section id="services" ref={sectionRef} className="relative w-full bg-ice-100">
-      {/* Movie-Title Darkness Emergence -> Sharp Black Curtain Exit */}
       <ChapterInterstitial
         chapterLabel="CHAPTER I"
         gothicTitle="What do we do?"
       />
 
-      {/* ====================================================================
-          CARTOGRAPHER'S WINDING MAP STAGE
-         ==================================================================== */}
       <div
         ref={mapContainerRef}
         className="relative w-full max-w-[1440px] mx-auto py-28 sm:py-36 md:py-44 px-5 sm:px-10 md:px-14 overflow-hidden"
       >
-        {/* Background Winding Calligraphic Ink SVG (Centered spine curving gently around content) */}
         <div
           aria-hidden="true"
           className="hidden md:block pointer-events-none absolute inset-0 w-full h-full z-0"
@@ -133,7 +129,6 @@ export function Services() {
             preserveAspectRatio="none"
             className="w-full h-full overflow-visible"
           >
-            {/* Faint Parchment Preview Path */}
             <path
               d={MAP_PATH_D}
               fill="none"
@@ -143,7 +138,6 @@ export function Services() {
               strokeLinecap="butt"
             />
 
-            {/* Active Thick Calligraphic Burnt-Orange Stroke */}
             <path
               ref={activePathRef}
               d={MAP_PATH_D}
@@ -153,19 +147,12 @@ export function Services() {
               strokeLinecap="butt"
             />
 
-            {/* Seamless 45-Degree Chiseled Burnt-Orange Calligraphic Tip */}
             <g ref={nibGroupRef} style={{ opacity: 0 }}>
-              <polygon
-                points="-4,-4.5 7,-1 3,4.5 -8,1"
-                fill="#F25C05"
-              />
+              <polygon points="-4,-4.5 7,-1 3,4.5 -8,1" fill="#F25C05" />
             </g>
           </svg>
         </div>
 
-        {/* ====================================================================
-            THREE MAP LANDMARKS (Positioned cleanly to the side of the curve)
-           ==================================================================== */}
         <div className="relative z-10 flex flex-col gap-56 sm:gap-72 md:gap-[24rem]">
           {landmarks.map((item, idx) => {
             const isReached = progress >= item.reachAt;
@@ -188,7 +175,6 @@ export function Services() {
                     isRightSide && "sm:flex-row-reverse sm:text-right"
                   )}
                 >
-                  {/* Map-Embedded Crest Logo: Muted ink when unreached -> True color when reached */}
                   <div className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 shrink-0 flex items-center justify-center">
                     <img
                       src={item.logoSrc}
@@ -202,7 +188,6 @@ export function Services() {
                     />
                   </div>
 
-                  {/* Clean Unboxed Title + Subtext */}
                   <div
                     className={cn(
                       "flex flex-col gap-3 transition-all duration-600 ease-out",

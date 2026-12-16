@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { playChapterSubDrop } from "@/components/layout/SoundEngine";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,7 +26,6 @@ export function ChapterInterstitial({
     () => {
       if (!triggerRef.current || !contentRef.current) return;
 
-      // Movie-title choreography: Emerges from total darkness -> Holds -> Fades back into dark
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: triggerRef.current,
@@ -34,6 +34,8 @@ export function ChapterInterstitial({
           pin: true,
           scrub: 0.6,
           anticipatePin: 1,
+          onEnter: () => playChapterSubDrop(),
+          onEnterBack: () => playChapterSubDrop(),
         },
       });
 
@@ -52,14 +54,12 @@ export function ChapterInterstitial({
           ease: "power2.out",
         }
       )
-        // Brief dramatic hold in center screen
         .to(contentRef.current, {
           opacity: 1,
           scale: 1.02,
           duration: 0.3,
           ease: "none",
         })
-        // Fades back into the dark before scrolling into the next section
         .to(contentRef.current, {
           opacity: 0,
           scale: 1.05,
@@ -73,7 +73,6 @@ export function ChapterInterstitial({
 
   return (
     <div className="relative w-full bg-ink-950 -mt-[2px] z-20">
-      {/* 1. 100% Pure Pitch-Black Pinned Theater Stage (No zig-zag intruding during title reveal) */}
       <div
         ref={triggerRef}
         className="relative w-full h-screen bg-ink-950 text-ice-50 flex items-center justify-center px-6 sm:px-10 md:px-14 overflow-hidden select-none"
@@ -101,7 +100,6 @@ export function ChapterInterstitial({
         </div>
       </div>
 
-      {/* 2. Extended Black Buffer + Sharp Torn-Paper Edge positioned BELOW the pinned title stage */}
       <div className="w-full bg-ice-100 -mt-[1px]">
         <div className="chapter-edge-bottom w-full h-14 sm:h-20 bg-ink-950" />
       </div>

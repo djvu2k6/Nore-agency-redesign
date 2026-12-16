@@ -5,6 +5,7 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Preloader } from "@/components/layout/Preloader";
 import { CinemaAtmosphere } from "@/components/layout/CinemaAtmosphere";
+import { SoundEngine } from "@/components/layout/SoundEngine";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -45,6 +46,7 @@ export default function RootLayout({
       <body className="bg-ice-100 text-ink-950 font-sans antialiased overflow-x-hidden">
         <Preloader />
         <CinemaAtmosphere />
+        <SoundEngine />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

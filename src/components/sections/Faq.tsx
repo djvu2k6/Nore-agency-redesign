@@ -6,6 +6,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Plus, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { playDialTick, playTactileClick } from "@/components/layout/SoundEngine"
+
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -80,8 +82,9 @@ export function Faq() {
   );
 
   const toggleItem = (idx: number) => {
-    setOpenIndex((prev) => (prev === idx ? null : idx));
-  };
+  playTactileClick();
+  setOpenIndex((prev) => (prev === idx ? null : idx));
+};
 
   return (
     <section

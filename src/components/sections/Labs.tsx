@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { ChapterInterstitial } from "@/components/ui/ChapterInterstitial";
+import { playDialTick, playTactileClick } from "@/components/layout/SoundEngine"
 
 gsap.registerPlugin(ScrollTrigger);
 

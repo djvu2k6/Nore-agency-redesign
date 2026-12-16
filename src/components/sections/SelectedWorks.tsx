@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { ChapterInterstitial } from "@/components/ui/ChapterInterstitial";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { playDialTick, playTactileClick } from "@/components/layout/SoundEngine";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -140,6 +141,7 @@ export function SelectedWorks() {
   const triggerRef = useRef<HTMLDivElement>(null);
   const stRef = useRef<ScrollTrigger | null>(null);
   const dialWheelRef = useRef<SVGGElement>(null);
+  const lastTickIndexRef = useRef<number>(0);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(
@@ -172,6 +174,12 @@ export function SelectedWorks() {
             totalSlides - 1,
             Math.max(0, Math.round(exactPos))
           );
+
+          if (lastTickIndexRef.current !== nearest) {
+            lastTickIndexRef.current = nearest;
+            playDialTick();
+          }
+
           setActiveIndex(nearest);
         },
       });
@@ -198,6 +206,8 @@ export function SelectedWorks() {
   );
 
   const jumpToSlide = (targetIdx: number) => {
+    playTactileClick();
+    lastTickIndexRef.current = targetIdx;
     setActiveIndex(targetIdx);
     if (stRef.current) {
       const { start, end } = stRef.current;
