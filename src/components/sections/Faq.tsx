@@ -112,7 +112,7 @@ export function Faq() {
           </p>
 
           <a
-            href="mailto:hello@norehq.com?subject=Quick%20Question%20—%20NORE."
+            href="mailto:team@norehq.com?subject=Quick%20Question%20—%20NORE."
             className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-nore-orange transition-colors"
           >
             Still have a question? Ask directly

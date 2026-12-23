@@ -67,10 +67,9 @@ return (
       ref={triggerRef}
       className="relative w-full h-screen bg-ink-950 text-white flex items-center justify-center px-6 sm:px-12 md:px-20 overflow-hidden select-none -mb-px"
     >
-      <div className="max-w-[1140px] w-full mx-auto">
+      <div className="max-w-[860px] w-full mx-auto">
         <p
-          style={{ textAlignLast: "center" }}
-          className="font-display font-bold tracking-[-0.03em] leading-[1.18] text-justify text-[clamp(1.75rem,3.9vw,3.5rem)]"
+          className="font-display font-medium tracking-[-0.025em] leading-[1.4] text-center text-[clamp(1.25rem,2.4vw,2.35rem)]"
         >
           {wordsList.map((item, idx) => (
             <React.Fragment key={idx}>

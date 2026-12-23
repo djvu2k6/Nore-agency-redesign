@@ -67,7 +67,7 @@ export function Contact() {
   );
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("hello@norehq.com");
+    navigator.clipboard.writeText("team@norehq.com");
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
@@ -150,11 +150,11 @@ export function Contact() {
             {/* Interactive Email Copy + Mailto Row */}
             <div className="flex flex-wrap items-center gap-2.5">
               <a
-                href="mailto:hello@norehq.com"
+                href="mailto:team@norehq.com"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-nore-orange text-white text-xs sm:text-sm font-medium transition-colors duration-300"
               >
                 <Mail className="w-3.5 h-3.5" />
-                hello@norehq.com
+                team@norehq.com
               </a>
 
               <button
@@ -439,7 +439,7 @@ export function Contact() {
                   </button>
 
                   <a
-                    href="mailto:hello@norehq.com?subject=Discovery%20Call%20—%20NORE."
+                    href="mailto:team@norehq.com?subject=Discovery%20Call%20—%20NORE."
                     className="w-full sm:w-auto h-12 px-5 rounded-full bg-ice-200 hover:bg-ink-950 text-ink-950 hover:text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
                   >
                     Direct Email <ArrowUpRight className="w-3.5 h-3.5" />

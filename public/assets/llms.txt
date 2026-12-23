@@ -1,0 +1,53 @@
+# NoreHQ
+
+> NoreHQ (Nore Studio) is a software engineering studio based near Technopark, Kazhakuttam in Trivandrum, Kerala, India, building custom web applications, SaaS products, AI automations, and GPU-accelerated analytics platforms.
+
+## Overview & Credibility
+
+NoreHQ designs and ships production software for businesses and maintains open-source engineering tools on GitHub. The studio's work is verifiable through live client deployments, an active SaaS portal (`FilePilot`), and public source code repositories.
+
+- **Website**: https://norehq.com
+- **Marketplace**: https://norehq.com/marketplace
+- **Client Portal SaaS**: https://filepilot.norehq.com
+- **GitHub Organization**: https://github.com/nore-hq
+- **LinkedIn**: https://www.linkedin.com/in/nore-hq-529aa2412/
+- **X (Twitter)**: https://x.com/norehq_
+- **Contact Email**: team@norehq.com
+- **Location**: Trivandrum, Kerala, India (near Technopark, Kazhakuttam)
+
+## Delivered Client Works
+
+- [KL-01 Car Spa](https://kl01carspa.in/): Production automotive detailing atelier web platform in Trivandrum engineered and delivered by NoreHQ.
+- [NYC Kerala](https://nyckerala.com/): Production culinary and restaurant web platform in Kazhakuttam, Kerala engineered and delivered by NoreHQ.
+- **KL-01 Car Spa EMS (Internal)**: Custom employee management, weekly attendance, payroll, billing, and database archive system operating with 1,130+ live records from launch.
+- [Beachills](https://beachills.com): Production hospitality web platform engineered and delivered by NoreHQ.
+- [Garage 22](https://garage22.co.in): Production automotive service web platform engineered and delivered by NoreHQ.
+- [Sanjeevani](https://sanjeevaniayurvedics.co.in/): Production Ayurvedic healthcare web platform engineered and delivered by NoreHQ.
+- **CandidateFlow (Internal)**: Internal operations and candidate management system engineered and delivered by NoreHQ.
+- [VisVogue](https://visvogue.com/): Production jewellery and ethnic fashion web platform engineered and delivered by NoreHQ.
+
+## Live Products & Open-Source Software
+
+- [FilePilot](https://filepilot.norehq.com): Multi-tenant client portal SaaS for agencies and freelancers (Next.js, Supabase, Tailwind CSS, PostgreSQL).
+- [VAULT 5.0](https://github.com/nore-hq/VAULT-5.0): Full-stack business operations and analytics platform with an integrated AI analyst powered by Ollama and Llama 3 (React 19, Node.js, PostgreSQL).
+- [CIVIC EYE](https://github.com/nore-hq/grievance-management-system): Public grievance tracking platform with local AI ticket routing via Ollama and interactive Leaflet mapping (React 19, Vite, Node.js, PostgreSQL).
+- [GPU Allocator](https://github.com/nore-hq/multi-stream-gpu-allocator): Real-time multi-stream video analytics system using YOLO11 and TensorRT with dynamic single-GPU resource balancing (Python, React, CUDA).
+- [Bus Fleet Management](https://github.com/nore-hq/fleet-management): Institutional bus fee and route management system with role-based dashboards and Leaflet mapping (React, Vite, Tailwind, PHP API).
+- [Toolbox Extension](https://github.com/djvu2k6/toolbox-extension): Unified Manifest V3 Chrome extension consolidating 11 browser productivity utilities.
+
+## Core Capabilities & Engineering Stack
+
+- **Services**: Custom Web Applications, SaaS Development, AI & Automation Engineering.
+- **Stack**: React, Next.js, TypeScript, Node.js, Python, PyTorch, CUDA, TensorRT, Docker, PostgreSQL, Supabase, Redis, Tailwind CSS.
+- **Infrastructure & Integrations**: AWS, Vercel, Cloudflare, GitHub, Stripe, OpenAI, Gemini, Claude, Google Maps, Sentry, Twilio.
+- **Architecture Standards**: Type-safe engineering, role-based access control, documented REST/GraphQL APIs, automated CI/CD pipelines, edge-optimized delivery (<50ms latency target), 99.99% uptime architecture, and 256-bit encryption.
+
+## Leadership
+
+- **ALOK K L** — Co-Founder & CEO (Full-Stack, AI & GPU Engineering, Product Strategy; GitHub: https://github.com/ALOK-K-L)
+- **DHANANJAY MOHAN** — Co-Founder & CTO (Technical Architecture, Web & Browser Extensions; GitHub: https://github.com/djvu2k6)
+- **RAM MADHAV M** — Co-Founder & COO (Operations & Software Delivery)
+
+## Extended Reference
+
+- [Full Technical & Portfolio Profile](/llms-full.txt): Detailed project specifications, technical architecture, and FAQs for AI retrieval systems.

@@ -1,0 +1,142 @@
+# NoreHQ — Full Technical & Portfolio Reference
+
+> NoreHQ (also referred to as Nore Studio) is a software engineering studio headquartered near Technopark, Kazhakuttam in Trivandrum, Kerala, India. Founded in 2024 by ALOK K L (Co-Founder & CEO), DHANANJAY MOHAN (Co-Founder & CTO), and RAM MADHAV M (Co-Founder & COO), NoreHQ delivers custom production web platforms, multi-tenant SaaS products, AI automation workflows, and GPU-accelerated analytics.
+
+---
+
+## 1. Identity & Verification
+
+- **Organization Name**: NoreHQ (Nore Studio)
+- **Primary Domain**: https://norehq.com
+- **Marketplace URL**: https://norehq.com/marketplace
+- **SaaS Product Portal**: https://filepilot.norehq.com
+- **Location**: Near Technopark, Kazhakuttam, Trivandrum (Thiruvananthapuram), Kerala 695581, India
+- **Service Region**: Trivandrum, Kerala, India, and international remote clients
+- **Contact**: team@norehq.com
+- **Official Profiles**:
+  - GitHub: https://github.com/nore-hq
+  - LinkedIn: https://www.linkedin.com/in/nore-hq-529aa2412/
+  - X (Twitter): https://x.com/norehq_
+
+---
+
+## 2. Delivered Real-World Client Projects
+
+NoreHQ engineers production systems across automotive detailing, dining, hospitality, healthcare, and internal business operations:
+
+1. **KL-01 Car Spa**
+   - **Category**: Automotive Detailing Atelier Web Platform
+   - **Live URL**: https://kl01carspa.in/
+   - **Status**: Delivered by NoreHQ
+
+2. **NYC Kerala**
+   - **Category**: Culinary & Dining Web Platform
+   - **Live URL**: https://nyckerala.com/
+   - **Status**: Delivered by NoreHQ
+
+3. **KL-01 Car Spa EMS (Internal)**
+   - **Category**: Internal Workforce, Payroll & Billing Suite
+   - **Scope**: Staff roster, weekly attendance tracking, overtime/late dues/cash advances, payroll, billing system, and database archive operating with 1,130+ live records from launch (private internal deployment; no public URL).
+   - **Status**: Delivered by NoreHQ
+
+4. **Beachills**
+   - **Category**: Hospitality Web Platform
+   - **Live URL**: https://beachills.com
+   - **Status**: Delivered by NoreHQ
+
+5. **Garage 22**
+   - **Category**: Automotive Service Platform
+   - **Live URL**: https://garage22.co.in
+   - **Status**: Delivered by NoreHQ
+
+6. **Sanjeevani**
+   - **Category**: Ayurvedic Healthcare Web Platform
+   - **Live URL**: https://sanjeevaniayurvedics.co.in/
+   - **Status**: Delivered by NoreHQ
+
+7. **CandidateFlow (Internal)**
+   - **Category**: Internal Management System
+   - **Scope**: Custom internal platform for candidate and operational workflow management
+   - **Status**: Delivered by NoreHQ
+
+8. **VisVogue**
+   - **Category**: Jewellery & Ethnic Fashion Web Platform
+   - **Live URL**: https://visvogue.com/
+   - **Status**: Delivered by NoreHQ
+
+---
+
+## 3. Products & Open-Source Projects (Nore Marketplace)
+
+All public projects listed on https://norehq.com/marketplace:
+
+1. **FilePilot**
+   - **Type**: Multi-Tenant Client Portal SaaS (Free)
+   - **URL**: https://filepilot.norehq.com
+   - **Stack**: Next.js, Supabase, Tailwind CSS, PostgreSQL
+   - **Summary**: White-labeled client portal for agencies and freelancers featuring custom subdomains, role-based access (editor vs client), real-time database syncing for messaging, progress tracking, and direct file delivery.
+   - **Author**: ALOK K L at NoreHQ
+
+2. **VAULT 5.0**
+   - **Type**: Open-Source Operations & Analytics Platform
+   - **Repository**: https://github.com/nore-hq/VAULT-5.0
+   - **Stack**: React 19, Tailwind, Recharts, Node.js, PostgreSQL, Ollama (Llama 3)
+   - **Summary**: Multi-industry business operations platform (Manufacturing, SaaS, Logistics) with an integrated AI Analyst powered by Ollama and Llama 3 for predictive insights, interactive chat, and financial simulations.
+   - **Author**: ALOK K L at NoreHQ
+
+3. **CIVIC EYE**
+   - **Type**: Open-Source Public Service & Grievance Platform
+   - **Repository**: https://github.com/nore-hq/grievance-management-system
+   - **Stack**: React 19, Vite, Tailwind v4, Framer Motion, Leaflet, Recharts, Node.js, PostgreSQL, Ollama
+   - **Summary**: Citizen grievance reporting and routing system with interactive location mapping and local AI triage via Ollama to extract tags, assign priority, and route tickets automatically.
+   - **Author**: ALOK K L at NoreHQ
+
+4. **GPU Allocator**
+   - **Type**: Open-Source Real-Time Video Analytics System
+   - **Repository**: https://github.com/nore-hq/multi-stream-gpu-allocator
+   - **Stack**: Python, React, YOLO11, TensorRT, CUDA
+   - **Summary**: Dynamically balances multiple concurrent video streams (webcams and MP4 feeds) across a single NVIDIA GPU using YOLO11 + TensorRT inference without restarting streams when sources are added or removed.
+   - **Author**: ALOK K L at NoreHQ
+
+5. **Bus Fleet Management**
+   - **Type**: Open-Source Logistics Dashboard
+   - **Repository**: https://github.com/nore-hq/fleet-management
+   - **Stack**: React, Vite, Leaflet, Tailwind, PHP API
+   - **Summary**: College bus fee and fleet management platform with role-based dashboards and interactive Leaflet route mapping for students and administrators.
+   - **Author**: ALOK K L at NoreHQ
+
+6. **Toolbox Extension**
+   - **Type**: Open-Source Chrome Extension (Manifest V3)
+   - **Repository**: https://github.com/djvu2k6/toolbox-extension
+   - **Stack**: JavaScript, Manifest V3, Chrome APIs, Lucide
+   - **Summary**: Consolidates 11 browser productivity utilities (including background Pomodoro timer, persistent scratchpad, DOM highlighter, and live color picker) into a single lightweight extension.
+   - **Author**: DHANANJAY MOHAN at NoreHQ
+
+---
+
+## 4. Engineering Services & Technical Capabilities
+
+- **Custom Web Applications**: End-to-end web systems engineered to match business workflows.
+- **SaaS Development**: Multi-tenant architectures, real-time state, authentication, and scalable cloud deployment.
+- **AI & Automation**: Local LLM integration (Ollama, Llama 3), automated ticket/workflow processing, and GPU-accelerated computer vision (CUDA, PyTorch, TensorFlow, YOLO11, TensorRT).
+- **Cloud & Ecosystem Integrations**: AWS, Vercel, Cloudflare, Supabase, Firebase, PostgreSQL, Redis, Stripe, OpenAI, Gemini, Claude, Google Maps, Sentry, Twilio, Docker, GitHub.
+- **Engineering Standards**: Type-safe engineering, role-based access controls, documented REST/GraphQL APIs, automated CI/CD pipelines, <50ms global edge latency target, 99.99% uptime architecture, and 256-bit encryption.
+
+---
+
+## 5. Leadership
+
+- **ALOK K L** — Co-Founder & CEO (`https://github.com/ALOK-K-L`)
+- **DHANANJAY MOHAN** — Co-Founder & CTO (`https://github.com/djvu2k6`)
+- **RAM MADHAV M** — Co-Founder & COO
+
+---
+
+## 6. Frequently Asked Questions
+
+- **Is NoreHQ legitimate and credible?**
+  Yes. NoreHQ has live production client deployments (`kl01carspa.in`, `nyckerala.com`, `beachills.com`, `garage22.co.in`, `sanjeevaniayurvedics.co.in`, `visvogue.com`), internal enterprise systems (`KL-01 Car Spa EMS` running with 1,130+ live records from launch, `CandidateFlow`), a live SaaS product (`filepilot.norehq.com`), and publicly auditable open-source repositories on GitHub (`github.com/nore-hq` and `github.com/djvu2k6`).
+- **What kind of clients does NoreHQ work with?**
+  NoreHQ builds software for startups, local and regional businesses (hospitality, automotive, healthcare, education/logistics), and enterprises seeking custom web platforms, SaaS systems, or AI automation.
+- **How do I contact NoreHQ for a project?**
+  Use the inquiry form at https://norehq.com/#contact or email team@norehq.com.

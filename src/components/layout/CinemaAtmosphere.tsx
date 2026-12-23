@@ -8,42 +8,39 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function CinemaAtmosphere() {
   useEffect(() => {
-    let st: ScrollTrigger | null = null;
-    let rafId: number | null = null;
+  let st: ScrollTrigger | null = null;
 
-    // Defer GSAP DOM style injection by 1 frame so React hydration completes cleanly first
-    const timer = window.setTimeout(() => {
-      const kineticEls = gsap.utils.toArray<HTMLElement>("[data-kinetic]");
-      if (!kineticEls.length) return;
+  // Wait until after hydration finishes before GSAP writes inline styles
+  const timer = window.setTimeout(() => {
+    const kineticEls = gsap.utils.toArray<HTMLElement>("[data-kinetic]");
+    if (!kineticEls.length) return;
 
-      const setSkew = gsap.quickSetter(kineticEls, "skewY", "deg");
-      const proxy = { skew: 0 };
+    const setSkew = gsap.quickSetter(kineticEls, "skewY", "deg");
+    const proxy = { skew: 0 };
 
-      st = ScrollTrigger.create({
-        onUpdate: (self) => {
-          const velocity = self.getVelocity();
-          const targetSkew = gsap.utils.clamp(-2.5, 2.5, velocity / -450);
+    st = ScrollTrigger.create({
+      onUpdate: (self) => {
+        const targetSkew = gsap.utils.clamp(-2.5, 2.5, self.getVelocity() / -450);
 
-          if (Math.abs(targetSkew) > Math.abs(proxy.skew)) {
-            proxy.skew = targetSkew;
-            gsap.to(proxy, {
-              skew: 0,
-              duration: 0.65,
-              ease: "power3.out",
-              overwrite: true,
-              onUpdate: () => setSkew(proxy.skew),
-            });
-          }
-        },
-      });
-    }, 0);
+        if (Math.abs(targetSkew) > Math.abs(proxy.skew)) {
+          proxy.skew = targetSkew;
+          gsap.to(proxy, {
+            skew: 0,
+            duration: 0.65,
+            ease: "power3.out",
+            overwrite: true,
+            onUpdate: () => setSkew(proxy.skew),
+          });
+        }
+      },
+    });
+  }, 0);
 
-    return () => {
-      window.clearTimeout(timer);
-      if (rafId) cancelAnimationFrame(rafId);
-      if (st) st.kill();
-    };
-  }, []);
+  return () => {
+    window.clearTimeout(timer);
+    if (st) st.kill();
+  };
+}, []);
 
   return (
     <div

@@ -28,16 +28,15 @@ export function Navbar() {
 
   useEffect(() => {
     const checkSurfaceUnderHeader = () => {
-      const darkSections = document.querySelectorAll(".bg-ink-950");
-      let overDark = false;
-      darkSections.forEach((el) => {
-        if (el === overlayRef.current) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= 48 && rect.bottom >= 48) {
-          overDark = true;
-        }
-      });
-      setIsOverDark(overDark);
+      const header = document.querySelector("header");
+      const sampleY = header
+        ? Math.round(header.getBoundingClientRect().height / 2)
+        : 48;
+      const surface = document.elementFromPoint(
+        Math.round(window.innerWidth / 2),
+        sampleY
+      );
+      setIsOverDark(Boolean(surface?.closest(".bg-ink-950")));
     };
 
     checkSurfaceUnderHeader();
@@ -235,7 +234,7 @@ export function Navbar() {
 
         <div className="relative z-10 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.18em] text-white/75">
           <span>NORE STUDIO — MMXXVI</span>
-          <span>hello@norehq.com</span>
+          <span>team@norehq.com</span>
         </div>
       </div>
     </>

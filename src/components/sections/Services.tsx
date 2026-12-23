@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -72,6 +73,25 @@ export function Services() {
 
       path.style.strokeDasharray = `${totalLength}`;
       path.style.strokeDashoffset = `${totalLength}`;
+
+      gsap.utils.toArray<HTMLElement>(".service-preview").forEach((preview) => {
+        gsap.fromTo(
+          preview,
+          { opacity: 0, y: 18, scale: 0.97 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.8,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: preview,
+              start: "top 82%",
+              once: true,
+            },
+          }
+        );
+      });
 
       ScrollTrigger.create({
         trigger: container,
@@ -153,7 +173,7 @@ export function Services() {
           </svg>
         </div>
 
-        <div className="relative z-10 flex flex-col gap-56 sm:gap-72 md:gap-[24rem]">
+        <div className="relative z-10 flex flex-col gap-36 sm:gap-48 md:gap-[16rem]">
           {landmarks.map((item, idx) => {
             const isReached = progress >= item.reachAt;
             const isFocused = idx === activeIndex;
@@ -162,36 +182,20 @@ export function Services() {
             return (
               <div
                 key={item.id}
-                className={cn(
-                  "min-h-[45vh] flex items-center transition-all duration-700 ease-out",
-                  isRightSide
-                    ? "justify-end md:pl-[54%]"
-                    : "justify-start md:pr-[54%]"
-                )}
+                className="grid min-h-[45vh] grid-cols-1 items-center gap-5 transition-all duration-700 ease-out md:grid-cols-12 md:gap-6"
               >
                 <div
                   className={cn(
-                    "w-full flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6",
-                    isRightSide && "sm:flex-row-reverse sm:text-right"
+                    "flex flex-col gap-3",
+                    isRightSide
+                      ? "md:col-start-8 md:col-span-5 md:items-end md:text-right"
+                      : "items-start md:col-start-1 md:col-span-5"
                   )}
                 >
-                  <div className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 shrink-0 flex items-center justify-center">
-                    <img
-                      src={item.logoSrc}
-                      alt={`${item.title} crest`}
-                      className={cn(
-                        "w-full h-full object-contain mix-blend-multiply transition-all duration-700 ease-out",
-                        isReached
-                          ? "grayscale-0 opacity-100 scale-105"
-                          : "grayscale opacity-25 scale-95"
-                      )}
-                    />
-                  </div>
-
                   <div
                     className={cn(
                       "flex flex-col gap-3 transition-all duration-600 ease-out",
-                      isRightSide ? "sm:items-end" : "items-start",
+                      isRightSide && "md:items-end",
                       isFocused
                         ? "opacity-100 translate-y-0 pointer-events-auto"
                         : "opacity-15 translate-y-2 pointer-events-none"
@@ -217,6 +221,28 @@ export function Services() {
                       <ArrowUpRight className="w-3.5 h-3.5 text-nore-orange" />
                     </a>
                   </div>
+                </div>
+
+                <div
+                  className={cn(
+                    "service-preview relative h-24 w-24 shrink-0 justify-self-center sm:h-28 sm:w-28 md:h-32 md:w-32",
+                    isRightSide
+                      ? "md:col-start-4 md:col-span-2"
+                      : "md:col-start-8 md:col-span-2"
+                  )}
+                >
+                  <Image
+                    src={item.logoSrc}
+                    alt={`${item.title} crest`}
+                    fill
+                    sizes="(max-width: 640px) 96px, (max-width: 768px) 112px, 128px"
+                    className={cn(
+                      "object-contain transition-all duration-700 ease-out",
+                      isReached
+                        ? "grayscale-0 opacity-100 scale-105"
+                        : "grayscale opacity-25 scale-95"
+                    )}
+                  />
                 </div>
               </div>
             );

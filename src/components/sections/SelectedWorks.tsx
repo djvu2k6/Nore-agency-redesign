@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -9,7 +10,6 @@ import {
   ArrowRight,
   X,
   CheckCircle2,
-  Sparkles,
 } from "lucide-react";
 import { ChapterInterstitial } from "@/components/ui/ChapterInterstitial";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -30,6 +30,7 @@ interface CaseStudy {
   challenge: string;
   deliverables: string[];
   liveUrl: string;
+  imageSrc?: string;
   videoSrc?: string;
   isSeeMore?: boolean;
 }
@@ -54,6 +55,7 @@ const showcaseItems: CaseStudy[] = [
       "Technical SEO & Domain Setup",
     ],
     liveUrl: "https://garage22.co.in",
+    videoSrc: "/videos/garage22_preview.mp4",
   },
   {
     id: "beachills",
@@ -74,6 +76,7 @@ const showcaseItems: CaseStudy[] = [
       "Search Console & Performance Tuning",
     ],
     liveUrl: "https://beachills.com",
+    videoSrc: "/videos/beachills_preview.mp4",
   },
   {
     id: "sanjeevani",
@@ -94,6 +97,7 @@ const showcaseItems: CaseStudy[] = [
       "Structured Healthcare SEO",
     ],
     liveUrl: "https://sanjeevaniayurvedics.co.in",
+    videoSrc: "/videos/sanjeevani_preview.mp4",
   },
   {
     id: "candidateflow",
@@ -114,6 +118,7 @@ const showcaseItems: CaseStudy[] = [
       "Encrypted Document Vault",
     ],
     liveUrl: "#contact",
+    imageSrc: "/assets/candidateflow-preview.png",
   },
   {
     id: "see-more",
@@ -263,7 +268,7 @@ export function SelectedWorks() {
 
           {/* CENTER SHOWCASE VIDEO STAGE (6 Cols) — Clean rounded frame, no corner L-brackets */}
           <div className="work-stage-fade lg:col-span-6 order-1 lg:order-2">
-            <div className="group relative w-full aspect-[16/10] max-h-[36vh] lg:max-h-[41vh] mx-auto rounded-[24px] md:rounded-[28px] bg-ink-950 border border-ink-950/15 overflow-hidden shadow-[0_28px_70px_-24px_rgba(9,10,13,0.3)]">
+            <div className="group relative w-full aspect-[21/10] max-h-[36vh] lg:max-h-[41vh] mx-auto rounded-[24px] md:rounded-[28px] bg-ink-950 border border-ink-950/15 overflow-hidden shadow-[0_28px_70px_-24px_rgba(9,10,13,0.3)]">
               {/* ==============================================================
                   PROJECT VIDEO / SHOWREEL ASSET SLOT
                   Drop <video autoPlay muted loop playsInline /> or <Image /> here
@@ -275,7 +280,16 @@ export function SelectedWorks() {
                   muted
                   loop
                   playsInline
+                  preload="metadata"
                   className="w-full h-full object-cover"
+                />
+              ) : activeProject.imageSrc ? (
+                <Image
+                  src={activeProject.imageSrc}
+                  alt={`${activeProject.title} project preview`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               ) : (
                 <div
@@ -288,20 +302,17 @@ export function SelectedWorks() {
                 />
               )}
 
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                {activeProject.isSeeMore ? (
-                  <div className="flex flex-col items-center gap-2 text-center px-4">
-                    <Sparkles className="w-5 h-5 text-nore-orange" />
-                    <span className="font-gothic text-2xl sm:text-3xl text-white tracking-wide">
-                      20+ Shipped Artifacts
-                    </span>
-                  </div>
-                ) : (
-                  <span className="px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[10px] font-mono uppercase tracking-[0.22em] text-white/60">
-                    [ {activeProject.title} Video Slot ]
-                  </span>
-                )}
-              </div>
+              {activeProject.isSeeMore && (
+                <div className="absolute inset-0 flex items-center justify-center bg-ink-950/30">
+                  <a
+                    href="#contact"
+                    className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/50 bg-ink-950/55 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-sm transition-colors hover:border-nore-orange hover:bg-nore-orange"
+                  >
+                    See More
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
+              )}
             </div>
           </div>
 
