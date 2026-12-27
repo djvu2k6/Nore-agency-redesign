@@ -28,7 +28,7 @@ const landmarks: MapLandmark[] = [
     description:
       "Flagship digital experiences, interactive brand sites, and conversion-engineered storefronts built with surgical typography and 60fps motion.",
     logoSrc: "/image/website_logo.png",
-    reachAt: 0.14,
+    reachAt: 0.16,
     side: "left-bend",
   },
   {
@@ -37,7 +37,7 @@ const landmarks: MapLandmark[] = [
     description:
       "Bespoke internal platforms, multi-role CRMs, and AI-integrated business systems engineered from the database up.",
     logoSrc: "/image/software_logo.png",
-    reachAt: 0.48,
+    reachAt: 0.50,
     side: "right-bend",
   },
   {
@@ -51,8 +51,9 @@ const landmarks: MapLandmark[] = [
   },
 ];
 
+// Organic sweeping cartographer path traced from Group 30.jpg
 const MAP_PATH_D =
-  "M 470 0 C 440 160, 465 320, 525 460 C 605 640, 515 780, 485 1030 C 455 1280, 555 1440, 520 1720 C 495 1910, 450 2060, 410 2200";
+  "M 910 0 C 820 120, 740 245, 580 260 C 420 275, 250 310, 240 490 C 230 660, 395 720, 385 880 C 375 1030, 265 1090, 295 1265 C 330 1470, 625 1445, 645 1595 C 665 1745, 425 1815, 360 1985 C 330 2065, 345 2145, 320 2200";
 
 export function Services() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -73,25 +74,6 @@ export function Services() {
 
       path.style.strokeDasharray = `${totalLength}`;
       path.style.strokeDashoffset = `${totalLength}`;
-
-      gsap.utils.toArray<HTMLElement>(".service-preview").forEach((preview) => {
-        gsap.fromTo(
-          preview,
-          { opacity: 0, y: 18, scale: 0.97 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: preview,
-              start: "top 82%",
-              once: true,
-            },
-          }
-        );
-      });
 
       ScrollTrigger.create({
         trigger: container,
@@ -127,7 +109,7 @@ export function Services() {
     { scope: sectionRef }
   );
 
-  const activeIndex = progress < 0.42 ? 0 : progress < 0.74 ? 1 : 2;
+  const activeIndex = progress < 0.42 ? 0 : progress < 0.72 ? 1 : 2;
 
   return (
     <section id="services" ref={sectionRef} className="relative w-full bg-ice-100">
@@ -139,15 +121,22 @@ export function Services() {
       <div
         ref={mapContainerRef}
         className="relative w-full max-w-[1440px] mx-auto py-28 sm:py-36 md:py-44 px-5 sm:px-10 md:px-14 overflow-hidden"
+        style={{ perspective: "1400px" }}
       >
+        {/* Unified 3D Tabletop Map Plane (SVG Path + Floating Landmarks) */}
         <div
           aria-hidden="true"
           className="hidden md:block pointer-events-none absolute inset-0 w-full h-full z-0"
+          style={{
+            transform: "rotateX(16deg) rotateZ(-1.5deg) translateZ(-40px)",
+            transformOrigin: "center top",
+            transformStyle: "preserve-3d",
+          }}
         >
           <svg
             viewBox="0 0 1000 2200"
             preserveAspectRatio="none"
-            className="w-full h-full overflow-visible"
+            className="w-full h-full overflow-visible drop-shadow-[0_24px_32px_rgba(9,10,13,0.12)]"
           >
             <path
               d={MAP_PATH_D}
@@ -155,7 +144,8 @@ export function Services() {
               stroke="#090A0D"
               strokeOpacity="0.09"
               strokeWidth="7"
-              strokeLinecap="butt"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
 
             <path
@@ -163,17 +153,22 @@ export function Services() {
               d={MAP_PATH_D}
               fill="none"
               stroke="#F25C05"
-              strokeWidth="8"
-              strokeLinecap="butt"
+              strokeWidth="8.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
 
             <g ref={nibGroupRef} style={{ opacity: 0 }}>
-              <polygon points="-4,-4.5 7,-1 3,4.5 -8,1" fill="#F25C05" />
+              <polygon points="-4,-5 8,-1 4,5 -9,1" fill="#F25C05" />
             </g>
           </svg>
         </div>
 
-        <div className="relative z-10 flex flex-col gap-36 sm:gap-48 md:gap-[16rem]">
+        {/* Paired Logo + Copy Blocks resting in 3D space along the map */}
+        <div
+          className="relative z-10 flex flex-col gap-44 sm:gap-56 md:gap-[20rem]"
+          style={{ transformStyle: "preserve-3d" }}
+        >
           {landmarks.map((item, idx) => {
             const isReached = progress >= item.reachAt;
             const isFocused = idx === activeIndex;
@@ -182,67 +177,84 @@ export function Services() {
             return (
               <div
                 key={item.id}
-                className="grid min-h-[45vh] grid-cols-1 items-center gap-5 transition-all duration-700 ease-out md:grid-cols-12 md:gap-6"
+                className={cn(
+                  "min-h-[45vh] flex items-center transition-all duration-700 ease-out",
+                  isRightSide ? "justify-end md:pr-[4%]" : "justify-start md:pl-[4%]"
+                )}
               >
+                {/* Combined 3D Landmark Unit: Logo + Copy tightly paired */}
                 <div
                   className={cn(
-                    "flex flex-col gap-3",
-                    isRightSide
-                      ? "md:col-start-8 md:col-span-5 md:items-end md:text-right"
-                      : "items-start md:col-start-1 md:col-span-5"
+                    "group flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-9 max-w-3xl w-full transition-all duration-700 ease-out will-change-transform",
+                    isRightSide && "sm:flex-row-reverse sm:text-right",
+                    isFocused || isReached
+                      ? "opacity-100 pointer-events-auto"
+                      : "opacity-20 pointer-events-none"
                   )}
+                  style={{
+                    transform: isReached
+                      ? `rotateX(12deg) rotateZ(${isRightSide ? "1deg" : "-1deg"}) translateZ(24px) scale(1.02)`
+                      : `rotateX(18deg) rotateZ(${isRightSide ? "1.5deg" : "-1.5deg"}) translateZ(0px) scale(0.96)`,
+                  }}
                 >
+                  {/* Scaled-Up Embedded Map Crest */}
+                  <div className="relative h-28 w-28 sm:h-36 sm:w-36 md:h-44 md:w-44 shrink-0 flex items-center justify-center">
+                    <Image
+                      src={item.logoSrc}
+                      alt={`${item.title} crest`}
+                      fill
+                      sizes="(max-width: 640px) 112px, (max-width: 768px) 144px, 176px"
+                      className={cn(
+                        "object-contain mix-blend-multiply transition-all duration-700 ease-out",
+                        isReached
+                          ? "grayscale-0 opacity-100 drop-shadow-[0_22px_28px_rgba(9,10,13,0.22)]"
+                          : "grayscale opacity-30 drop-shadow-none"
+                      )}
+                    />
+                  </div>
+
+                  {/* Scaled-Up Copy Locked Right Next to the Crest */}
                   <div
                     className={cn(
-                      "flex flex-col gap-3 transition-all duration-600 ease-out",
-                      isRightSide && "md:items-end",
-                      isFocused
-                        ? "opacity-100 translate-y-0 pointer-events-auto"
-                        : "opacity-15 translate-y-2 pointer-events-none"
+                      "flex flex-col gap-3.5",
+                      isRightSide ? "sm:items-end" : "items-start"
                     )}
                   >
                     <h3
                       data-kinetic
-                      className="font-gothic font-normal tracking-wide leading-[0.96] text-ink-950 text-[clamp(2.4rem,4.4vw,4rem)]"
+                      className={cn(
+                        "font-gothic font-normal tracking-wide leading-[0.94] text-[clamp(2.85rem,5.2vw,4.75rem)] transition-colors duration-700",
+                        isReached ? "text-ink-950" : "text-ink-950/35"
+                      )}
                     >
                       {item.title}
-                      <span className="text-nore-orange">.</span>
+                      <span
+                        className={cn(
+                          "transition-colors duration-700",
+                          isReached ? "text-nore-orange" : "text-ink-950/25"
+                        )}
+                      >
+                        .
+                      </span>
                     </h3>
 
-                    <p className="text-sm sm:text-base text-ink-600 leading-relaxed max-w-md">
+                    <p
+                      className={cn(
+                        "text-base sm:text-lg md:text-[19px] leading-relaxed max-w-md transition-colors duration-700 font-medium",
+                        isReached ? "text-ink-600" : "text-ink-600/35"
+                      )}
+                    >
                       {item.description}
                     </p>
 
                     <a
                       href="#contact"
-                      className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] font-semibold text-ink-950 hover:text-nore-orange transition-colors"
+                      className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold text-ink-950 hover:text-nore-orange transition-colors"
                     >
                       Start a Project
-                      <ArrowUpRight className="w-3.5 h-3.5 text-nore-orange" />
+                      <ArrowUpRight className="w-4 h-4 text-nore-orange" />
                     </a>
                   </div>
-                </div>
-
-                <div
-                  className={cn(
-                    "service-preview relative h-24 w-24 shrink-0 justify-self-center sm:h-28 sm:w-28 md:h-32 md:w-32",
-                    isRightSide
-                      ? "md:col-start-4 md:col-span-2"
-                      : "md:col-start-8 md:col-span-2"
-                  )}
-                >
-                  <Image
-                    src={item.logoSrc}
-                    alt={`${item.title} crest`}
-                    fill
-                    sizes="(max-width: 640px) 96px, (max-width: 768px) 112px, 128px"
-                    className={cn(
-                      "object-contain transition-all duration-700 ease-out",
-                      isReached
-                        ? "grayscale-0 opacity-100 scale-105"
-                        : "grayscale opacity-25 scale-95"
-                    )}
-                  />
                 </div>
               </div>
             );

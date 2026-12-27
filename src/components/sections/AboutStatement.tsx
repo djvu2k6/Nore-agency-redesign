@@ -65,7 +65,7 @@ return (
     <section
       id="about"
       ref={triggerRef}
-      className="relative w-full h-screen bg-ink-950 text-white flex items-center justify-center px-6 sm:px-12 md:px-20 overflow-hidden select-none -mb-px"
+      className="relative z-10 w-full h-screen bg-ink-950 text-white flex items-center justify-center px-6 sm:px-12 md:px-20 overflow-hidden select-none -mb-px"
     >
       <div className="max-w-[860px] w-full mx-auto">
         <p

@@ -36,7 +36,11 @@ export function Navbar() {
         Math.round(window.innerWidth / 2),
         sampleY
       );
-      setIsOverDark(Boolean(surface?.closest(".bg-ink-950")));
+      setIsOverDark(
+        Boolean(
+          surface?.closest(".bg-ink-950, [data-navbar-surface='dark']")
+        )
+      );
     };
 
     checkSurfaceUnderHeader();
