@@ -1,37 +1,31 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { WebGLBurnTransition } from "@/components/ui/WebGLBurnTransition";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export interface HeroProps {
-  /** Optional showreel video URL */
-  videoSrc?: string;
-  posterSrc?: string;
-}
-
-export function Hero({ videoSrc = "", posterSrc = "" }: HeroProps) {
+export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
-  const [mediaStarted, setMediaStarted] = useState(false);
-
-  useEffect(() => {
-    if (!videoSrc || mediaStarted) return;
-    const timeout = window.setTimeout(() => setMediaStarted(true), 3000);
-    return () => window.clearTimeout(timeout);
-  }, [mediaStarted, videoSrc]);
+  const bgRef = useRef<HTMLDivElement>(null);
+  const midRef = useRef<HTMLDivElement>(null);
+  const fgRef = useRef<HTMLDivElement>(null);
+  const burnProgressRef = useRef(0); // 100% clean at scrollY = 0
 
   useGSAP(
     () => {
-      if (videoSrc && !mediaStarted) return;
+      const hero = heroRef.current;
+      if (!hero) return;
 
+      // 1. Masked entrance for headline & CTA
       const tl = gsap.timeline({
-        delay: videoSrc ? 0 : 0.45,
+        delay: 0.2,
         defaults: { ease: "power4.out" },
       });
 
@@ -61,19 +55,61 @@ export function Hero({ videoSrc = "", posterSrc = "" }: HeroProps) {
         "-=0.45"
       );
 
+      // 2. Subtle Shopify-style 2.5D Mouse Parallax
+      const bgX = gsap.quickTo(bgRef.current, "x", { duration: 1.1, ease: "power3.out" });
+      const bgY = gsap.quickTo(bgRef.current, "y", { duration: 1.1, ease: "power3.out" });
+
+      const midX = gsap.quickTo(midRef.current, "x", { duration: 0.85, ease: "power3.out" });
+      const midY = gsap.quickTo(midRef.current, "y", { duration: 0.85, ease: "power3.out" });
+
+      const fgX = gsap.quickTo(fgRef.current, "x", { duration: 0.65, ease: "power3.out" });
+      const fgY = gsap.quickTo(fgRef.current, "y", { duration: 0.65, ease: "power3.out" });
+
+      const handleMove = (e: MouseEvent) => {
+        const rect = hero.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+
+        bgX(nx * -10);
+        bgY(ny * -6);
+        midX(nx * -18);
+        midY(ny * -10);
+        fgX(nx * -28);
+        fgY(ny * -14);
+      };
+
+      const handleLeave = () => {
+        bgX(0); bgY(0);
+        midX(0); midY(0);
+        fgX(0); fgY(0);
+      };
+
+      hero.addEventListener("mousemove", handleMove);
+      hero.addEventListener("mouseleave", handleLeave);
+
+      // 3. Scroll-linked painting drift + WebGL organic burn sweep
       gsap.to(mediaRef.current, {
         yPercent: 4,
-        scale: 1.08,
+        scale: 1.06,
         ease: "none",
         scrollTrigger: {
-          trigger: heroRef.current,
+          trigger: hero,
           start: "top top",
-          end: "bottom top",
+          end: "bottom+=25% top",
           scrub: true,
+          onUpdate: (self) => {
+            const delayed = Math.max(0, (self.progress - 0.12) / 0.88);
+            burnProgressRef.current = delayed;
+          },
         },
       });
+
+      return () => {
+        hero.removeEventListener("mousemove", handleMove);
+        hero.removeEventListener("mouseleave", handleLeave);
+      };
     },
-    { dependencies: [mediaStarted, videoSrc], scope: heroRef }
+    { scope: heroRef }
   );
 
   const scrollToContact = () => {
@@ -88,44 +124,46 @@ export function Hero({ videoSrc = "", posterSrc = "" }: HeroProps) {
           ref={mediaRef}
           className="absolute inset-0 w-full h-full will-change-transform"
         >
-          {videoSrc ? (
-            <video
-              src={videoSrc}
-              poster={posterSrc}
-              autoPlay
-              muted
-              loop
-              playsInline
-              onPlaying={() => setMediaStarted(true)}
-              onError={() => setMediaStarted(true)}
-              className="w-full h-full object-cover"
+          <div ref={bgRef} className="absolute -inset-[5%] z-0 will-change-transform">
+            <img
+              src="/hero/layer-0-background.webp"
+              alt=""
+              className="w-full h-full object-cover object-center"
             />
-          ) : (
-            <div className="relative w-full h-full bg-[#101114]">
-              <div
-                className="w-full h-full opacity-80"
-                style={{
-                  background:
-                    "radial-gradient(circle at 65% 38%, rgba(255,255,255,0.22) 0%, rgba(45,48,55,0.45) 38%, rgba(9,10,13,0.98) 78%)",
-                }}
-              />
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4 py-1.5 rounded-full border border-white/15 bg-black/40 backdrop-blur-md text-[10px] font-mono uppercase tracking-[0.25em] text-white/45">
-                [ Showreel Preview ]
-              </div>
-            </div>
-          )}
+          </div>
+
+          <div ref={midRef} className="absolute -inset-[5%] z-10 will-change-transform">
+            <img
+              src="/hero/layer-1-midground.webp"
+              alt=""
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
+
+          <div ref={fgRef} className="absolute -inset-[5%] z-20 will-change-transform">
+            <img
+              src="/hero/layer-2-foreground.webp"
+              alt=""
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-[42%] z-25 bg-gradient-to-t from-black/65 via-black/25 to-transparent"
+          />
         </div>
       </div>
 
       <section
         ref={heroRef}
         data-navbar-surface="dark"
-        className="relative z-10 flex h-[max(100svh,640px)] w-full select-none flex-col justify-between overflow-hidden bg-transparent"
+        className="relative z-10 flex h-[max(100svh,640px)] w-full select-none flex-col justify-between overflow-x-clip bg-transparent"
       >
-        <div className="relative z-20 mt-auto w-full max-w-[1440px] mx-auto px-6 pb-9 sm:px-10 sm:pb-12 md:px-14 md:pb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+        <div className="relative z-20 mt-auto w-full max-w-[1440px] mx-auto px-6 pb-16 sm:px-10 sm:pb-20 md:px-14 md:pb-24 flex flex-col sm:flex-row sm:items-end justify-between gap-8">
           <h1
             data-kinetic
-            className="font-gothic font-normal text-white leading-[0.94] tracking-wide text-[clamp(3.25rem,7.8vw,7rem)]"
+            className="font-gothic font-normal text-white leading-[0.94] tracking-wide text-[clamp(3.25rem,7.8vw,7rem)] drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)]"
           >
             <span className="block overflow-hidden pb-1">
               <span className="hero-text-reveal inline-block">Built</span>{" "}
@@ -149,6 +187,11 @@ export function Hero({ videoSrc = "", posterSrc = "" }: HeroProps) {
               <ArrowUpRight className="w-4 h-4 text-nore-orange" />
             </MagneticButton>
           </div>
+        </div>
+
+        {/* Full-Width GPU WebGL Burn Seam with longer vertical travel */}
+        <div className="pointer-events-none absolute inset-x-0 -bottom-[2px] z-30 h-[65vh] sm:h-[75vh] md:h-[85vh] w-full">
+          <WebGLBurnTransition progressRef={burnProgressRef} />
         </div>
       </section>
     </>
