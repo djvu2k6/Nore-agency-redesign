@@ -13,7 +13,7 @@ export default function Home() {
     <main className="min-h-screen bg-ice-100">
       <Navbar />
       <div className="relative isolate">
-        <Hero videoSrc="/videos/hero-reel.mp4" />
+        <Hero />
         <AboutStatement />
       </div>
       <Services />
